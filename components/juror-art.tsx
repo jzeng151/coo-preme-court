@@ -1,20 +1,9 @@
 // Pixel illustrations are decorative. Every control and state has a text label.
-const judge = [
-  '....wwWWWWww....', '...wWWWWWWWWw...', '..wWWKKKKKKWWw..',
-  '..wWKGGGGGGKWw..', '..wWKGOKKOGKWw..', '..wWKGGkkGGKWw..',
-  '..wwKgGGGGgKww..', '..wW.KTPPTK.Ww..', '..ww.KTPPTK.ww..',
-  '....KBBBBBBK....', '...KBBBWWBBBK...', '..KBBBBWWBBBBK..', '..KBBBBBBBBBBK..',
-];
-const colors: Record<string, string> = {
-  w: 'wig-shade', W: 'wig', K: 'ink', G: 'pigeon', O: 'eye', k: 'ink',
-  g: 'pigeon-dark', T: 'neck-teal', P: 'neck-purple', B: 'robe',
-};
 export function JudgeSeal() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="72" height="72" shapeRendering="crispEdges">
     <path fill="var(--gold)" d="M6 0h12v2h4v4h2v12h-2v4h-4v2H6v-2H2v-4H0V6h2V2h4z" />
     <path fill="var(--wood-dark)" d="M6 2h12v2h2v2h2v12h-2v2h-2v2H6v-2H4v-2H2V6h2V4h2z" />
-    {judge.flatMap((row,y) => [...row].map((ch,x) => ch === '.' ? null : <rect key={`${x}-${y}`} x={x+4} y={y+5} width="1" height="1" fill={`var(--${colors[ch]})`}/>))}
-    <path fill="var(--gold)" d="M7 18h10v1H7z" />
+    <image href="/sprites/judge/still.png" x="2" y="2" width="20" height="20" style={{imageRendering:'pixelated'}}/>
   </svg>;
 }
 export function Skyline() {

@@ -1,4 +1,4 @@
-import { Sprite } from './Sprite';
+import type { judgePose } from './model.mjs';
 
 // Flat, pixel-grid scenery. The actor and its replaceable sprite remain separate.
 function Backdrop() {
@@ -18,13 +18,15 @@ function Backdrop() {
     <path fill="#402c25" d="M66 78h188v30H66z"/><path fill="#be7949" d="M64 77h192v3H64z"/><path fill="#75402c" d="M69 82h182v26H69z"/><path fill="#98593b" d="M72 83h176v23H72z"/><path fill="#633a2d" d="M76 86h168v17H76z"/>
   </svg>;
 }
-export function Courtroom({ruling,clock,children}: {ruling:string|null;clock:string;children:React.ReactNode}) {
+export function Courtroom({pose,ruling,clock,children}: {pose:ReturnType<typeof judgePose>|null;ruling:string|null;clock:string;children:React.ReactNode}) {
   return <div className="stage-scene" aria-label="Pixel courtroom with Judge Pigeon at the bench">
     <Backdrop/>
     <div className="stage-clock" aria-label={`Trial clock: ${clock}`}>{clock}</div>
-    <Sprite kind="judge" className="stage-judge"/>
-    <Sprite kind="gavel" className={`stage-gavel ${ruling ? 'strike' : ''}`}/>
-    <span className="stage-nameplate">HON. JUDGE PIGEON</span>
+    <picture className="stage-judge" key={pose}>
+      {pose && <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcSet={`/sprites/judge/${pose}.webp`}/>}
+      <img src="/sprites/judge/still.png" width="256" height="256" alt=""/>
+    </picture>
+    {!ruling && <span className="stage-nameplate">HON. JUDGE PIGEON</span>}
     {children}
   </div>;
 }

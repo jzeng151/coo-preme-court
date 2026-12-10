@@ -3,10 +3,8 @@ import { useEffect, useRef } from 'react';
 
 // One character = one source pixel. Dots leave the backdrop visible.
 const art = {
-  judge: ['....wwWWWWww....','...wWWWWWWWWw...','..wWWKKKKKKWWw..','..wWKGGGGGGKWw..','..wWKGOKKOGKWw..','..wWKGGkkGGKWw..','..wwKgGGGGgKww..','..wW.KTPPTK.Ww..','..ww.KTPPTK.ww..','....KBBBBBBK....','...KBBBWWBBBK...','..KBBBBWWBBBBK..','..KBBBBBBBBBBK..'],
   tomato: ['...tt...','..KttK..','.KRRRRK.','KRRWRRRK','KRRRRRRK','KRRRRRRK','.KRRRRK.','..KKKK..'],
   pigeon: ['.....KK...','....KGGK..','....KGOKk.','..KKKTGK..','.KGGGPGK..','KggGGGK...','KKggKK....','..kk.k....'],
-  gavel: ['..KKKK....','.KCCcK....','.KCCcK....','..KKKH....','.....KHH..','.......KHK'],
   splat: ['R.......R.','..R..R....','...RRRR...','.RRWRRRR.R','RRRRRRRR..','..RRRRR.R.','.R..R.....','....R.....'],
   scales: ['.......Y.......','......YYY......','..YYYYYYYYYYY..','...Y...Y...Y...','..Y.Y..Y..Y.Y..','.Y...Y.Y.Y...Y.','.YYYYY.Y.YYYYY.','..YYY..Y..YYY..','.......Y.......','.....YYYYY.....','....YYYYYYY....'],
 };
