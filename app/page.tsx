@@ -46,6 +46,6 @@ export default function Page() {
       <div className="jr-bar"><h3>Pass the bar</h3><p>{c.esq ? 'Your GitHub identity is linked. Counsel is recognized.' : 'Link GitHub to add “Esq.” to your juror badge.'}</p>{!c.esq && <button className="jr-button jr-link" disabled={disabled} onClick={() => gallery('link')}>LINK GITHUB ↗</button>}</div>
       <div role="status" className="jr-gallery-notice">{notice}</div>
     </div></section>
-    <footer>✦ &nbsp; COU-ROUTE / NYC &nbsp; ✦</footer>
+    <footer>✦ &nbsp; END OF JUROR COPY &nbsp; ✦</footer>
   </div></main>;
 }

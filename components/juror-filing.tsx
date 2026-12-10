@@ -48,10 +48,10 @@ export function Filing({ court: c }: { court: CourtState }) {
     <form className="jr-card-inner" onSubmit={fileTake}>
       <label className="jr-heading" htmlFor="jr-take">File a hot take</label>
       <p id="jr-rules">One take per minute. Make your case in 5–140 characters.</p>
-      <textarea id="jr-take" value={text} placeholder="A bagel is just a sandwich…" rows={3} aria-describedby="jr-rules jr-count" disabled={busy} onChange={e => { setText(Array.from(e.target.value).slice(0,140).join('')); setReceipt(''); }}/>
+      <textarea id="jr-take" value={text} placeholder="A bagel is just a sandwich…" rows={3} aria-describedby="jr-rules jr-count" disabled={disabled} onChange={e => { setText(Array.from(e.target.value).slice(0,140).join('')); setReceipt(''); }}/>
       <div className="jr-count" id="jr-count">{length} / 140</div>
       <label className="jr-attachment" htmlFor="jr-evidence">+ Attach evidence <span>(optional)</span></label>
-      <input type="file" id="jr-evidence" ref={fileInput} accept="image/jpeg" disabled={busy} aria-describedby="jr-photo-help" onChange={e => { setUploaded(null); setPhoto(e.target.files?.[0] ?? null); setError(''); }} />
+      <input type="file" id="jr-evidence" ref={fileInput} accept="image/jpeg" disabled={disabled} aria-describedby="jr-photo-help" onChange={e => { setUploaded(null); setPhoto(e.target.files?.[0] ?? null); setError(''); }} />
       <p className="jr-help" id="jr-photo-help">Public JPEG · up to 4 MB. Filing uploads the photo publicly, even if your take is rejected.</p>
       {error && <p className="jr-error" role="alert"><strong>CLERK’S NOTICE</strong><br/>{error}</p>}
       <button className="jr-button jr-file" type="submit" disabled={disabled || !valid}>{busy ? 'FILING…' : 'FILE IT →'}</button>
