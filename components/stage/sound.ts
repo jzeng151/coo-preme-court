@@ -1,9 +1,11 @@
 type Clip = 'bgm'|'all-rise'|'gavel'|'flutter'|'gasp'|'cheer'|'boo'|'coo'|'splat'|'order';
+const takes = { gasp: ['gasp', 'gasp-2', 'gasp-3'], boo: ['boo', 'boo-4'] } as const;
 
 /** One projector-owned mixer. A missing optional clip never interrupts the trial. */
 export class StageSound {
   private context: AudioContext | null = null;
-  private buffers = new Map<Clip,Promise<AudioBuffer | null>>();
+  private buffers = new Map<string,Promise<AudioBuffer | null>>();
+  private nextTake = { gasp: 0, boo: 0 };
   private output: GainNode | null = null;
   private requests = new AbortController();
 
@@ -21,11 +23,17 @@ export class StageSound {
   play(name: Clip) {
     const ctx = this.context;
     if (!ctx) return;
-    let buffer = this.buffers.get(name);
+    let take: string = name;
+    if (name === 'gasp' || name === 'boo') {
+      const index = this.nextTake[name];
+      take = takes[name][index];
+      this.nextTake[name] = (index + 1) % takes[name].length;
+    }
+    let buffer = this.buffers.get(take);
     if (!buffer) {
-      buffer = fetch(`/audio/${name}.mp3`, {signal:this.requests.signal}).then(async r =>
+      buffer = fetch(`/audio/${take}.mp3`, {signal:this.requests.signal}).then(async r =>
         r.ok ? ctx.decodeAudioData(await r.arrayBuffer()) : null).catch(() => null);
-      this.buffers.set(name,buffer);
+      this.buffers.set(take,buffer);
     }
     void buffer.then(data => {
       if (!data || ctx.state === 'closed' || !this.output) return;
