@@ -1,0 +1,6 @@
+project_id = "coo-preme-court"
+
+# Only this function accepts non-JWT invocations. It authenticates the database
+# webhook using JUDGE_WEBHOOK_SECRET before reading the body or contacting DB.
+[functions.judge]
+verify_jwt = false
