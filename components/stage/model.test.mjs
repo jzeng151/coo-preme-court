@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { selectCase, secondsLeft, verdictSounds } from './model.mts';
+import { selectCase, secondsLeft, verdictSounds } from './model.mjs';
 
 const ruled = { id: 1, status: 'ruled', ruled_at: '2026-01-01T00:00:00Z' };
 const now = Date.parse(ruled.ruled_at);

@@ -1,18 +1,21 @@
-import type { Take } from '../../lib/contract';
-
-export function selectCase(active: Take | null, docket: Take[], now: number): Take | null {
+/** @typedef {import('../../lib/contract').Take} Take */
+/** @param {Take|null} active @param {Take[]} docket @param {number} now @returns {Take|null} */
+export function selectCase(active, docket, now) {
   if (active?.status === 'on_trial' || active?.status === 'deliberating') return active;
   const recent = active?.status === 'ruled' ? active : docket[0];
   return recent?.ruled_at && Date.parse(recent.ruled_at) + 10_000 > now ? recent : null;
 }
 
-export function secondsLeft(deadline: string | null | undefined, now: number) {
+/** @param {string|null|undefined} deadline @param {number} now */
+export function secondsLeft(deadline, now) {
   if (!deadline || !Number.isFinite(Date.parse(deadline))) return null;
   return Math.max(0, Math.ceil((Date.parse(deadline) - now) / 1000));
 }
 
-export function verdictSounds(verdict: string | null, guilty: number, acquitted: number) {
-  const sounds: ('gavel' | 'gasp' | 'cheer' | 'boo')[] = ['gavel'];
+/** @param {string|null} verdict @param {number} guilty @param {number} acquitted */
+export function verdictSounds(verdict, guilty, acquitted) {
+  /** @type {('gavel'|'gasp'|'cheer'|'boo')[]} */
+  const sounds = ['gavel'];
   if (verdict === 'CONTEMPT OF COURT' || (verdict === 'ACQUITTED' && guilty > acquitted) ||
       (verdict === 'GUILTY' && acquitted > guilty)) sounds.push('gasp');
   if (verdict === 'ACQUITTED') sounds.push('cheer');
