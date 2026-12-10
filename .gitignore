@@ -6,3 +6,5 @@ node_modules/
 *.tsbuildinfo
 supabase/.temp/
 supabase/.branches/
+# Original user-supplied production masters, not runtime downloads.
+asset-sources/
