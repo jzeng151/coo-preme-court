@@ -1,24 +1,22 @@
 # Coo-preme Court of New York
 
-A phone is a juror’s ballot. A projector is Judge Pigeon’s courtroom. Scan the QR code, file a hot take, and vote before the 30-second trial ends.
+A pixel-art party game for one projector and a roomful of phones. File a hot take like “A bagel is just a sandwich.” The jury gets 30 seconds to vote; a pigeon in a judge’s wig gets the last word.
 
-## Run the web app
+## Play
 
-Use Node 24 and npm. Copy `.env.example` to `.env.local`, then set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to the project URL and **publishable** key. Never put a service-role key in a `NEXT_PUBLIC_` variable.
+1. Open the [courtroom](https://coo-preme-court.vercel.app/court) on the big screen and click **ALL RISE** to turn on sound.
+2. Scan its QR code or [join the jury](https://coo-preme-court.vercel.app/) on your phone. You get a pigeon alias without creating an account.
+3. File a take (5–140 characters, one per minute). When a case opens, vote **GUILTY** for a bad take or **ACQUITTED** for one you agree with. The tally updates on the projector.
+
+## Run locally
+
+Use Node 24 and npm. [Set up the Supabase database](docs/database.md), enable anonymous sign-ins, and [connect the judge webhook](docs/judge.md). The judge can cite a similar past ruling using pgvector. Without an OpenAI key, it follows the jury and picks a canned sentence.
+
+Copy [`.env.example`](.env.example) to `.env.local`. Set `NEXT_PUBLIC_SUPABASE_URL` to your project URL and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to its **publishable** key, never the service-role key.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Visit `/` on phones and `/court` on the projector. Open the projector on the same public HTTPS origin as the phones: a QR code pointing to `localhost` won’t work for the audience. Click **ALL RISE** on the projector to unlock sound. Optional sound files belong in `public/audio/`; missing art or sound must not block play.
-
-## Hosting checklist
-
-- Apply the SQL migrations in `supabase/migrations` in order. For an existing installation, confirm which schema is present before applying anything.
-- Enable anonymous authentication. For **Pass the bar**, also configure GitHub OAuth, manual identity linking and the site/redirect URL in Supabase Auth.
-- Deploy the `judge` Edge Function, configure its webhook secret, and point a `public.takes` **UPDATE** Database Webhook at it. Keep the OpenAI key server-side. Without the webhook a timed-out deliberation becomes a mistrial, not an AI ruling.
-- Set both public environment variables in Vercel for the environments you intend to use, **then rebuild**: Next.js embeds these values at build time.
-- Before sharing: join from two browsers, file a case, verify the projector tally and a sealed vote after refresh, and watch a verdict and the next trial. Test the QR on a real phone. A successful frontend build alone does not verify the court.
-
-Build locally with `npm run build && npm run typecheck`.
+Open `/` for the ballot or `/court` for the projector. For an in-person game, use a URL the phones can reach; a QR code pointing to `localhost` won’t work. See the [projector asset guide](docs/assets-stage.md) to change the art or sound.
