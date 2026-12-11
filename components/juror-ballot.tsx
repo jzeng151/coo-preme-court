@@ -59,7 +59,7 @@ export function Ballot({ court: c, trial }: { court: CourtState; trial: Take }) 
 export function CaseCard({ court: c }: { court: CourtState }) {
   const latest = c.docket[0];
   return <section className="jr-card" aria-labelledby="jr-case-title">
-    <h2 className="jr-tab" id="jr-case-title">01 / CURRENT CASE</h2>
+    <h2 className="jr-tab" id="jr-case-title">CURRENT CASE</h2>
     <div className="jr-card-inner">
       {c.error ? <><div className="jr-meta">CLERK’S NOTICE</div><h3>Court unavailable</h3><p className="jr-error" role="alert">{c.error}</p><button type="button" className="jr-button" onClick={() => location.reload()}>RECONNECT</button></> : !c.ready ? <><h3>Taking roll…</h3><p>The clerk is opening your juror file.</p></> : c.active ? <Ballot key={`${c.userId}-${c.active.id}`} court={c} trial={c.active}/> : latest ? <><div className="jr-meta">LAST RULING · CASE #{latest.id}</div><h3 className="jr-stamp">{latest.verdict ?? 'Case closed'}</h3><blockquote>“{latest.body}”</blockquote><p><strong>Judge Pigeon:</strong> {latest.sentence}</p>{latest.precedent_id != null && <p>Citing case #{latest.precedent_id}</p>}</> : <><div className="jr-meta">COURT IN RECESS</div><h3>The bench is clear.</h3><p>File a hot take below. Your ballot opens when the clerk calls a case.</p></>}
     </div>

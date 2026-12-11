@@ -40,7 +40,7 @@ export default function Page() {
     <div className="jr-id"><span aria-hidden="true">🪪</span><span>{c.userId && c.alias ? `${c.alias}${c.esq ? ', Esq.' : ''}` : 'Juror pass pending'}</span></div>
     <CaseCard court={c}/>
     <Filing key={c.userId ?? 'anonymous'} court={c}/>
-    <section className="jr-card" aria-labelledby="jr-gallery-title"><h2 className="jr-tab" id="jr-gallery-title">03 / THE GALLERY</h2><div className="jr-card-inner">
+    <section className="jr-card" aria-labelledby="jr-gallery-title"><h2 className="jr-tab" id="jr-gallery-title">THE GALLERY</h2><div className="jr-card-inner">
       <h3>From the back row</h3><p>Toss a reaction onto the big screen.</p>
       <div className="jr-actions"><button className="jr-button" disabled={disabled} onClick={() => gallery('🍅')}><span aria-hidden="true">🍅 </span>TOMATO</button><button className="jr-button" disabled={disabled} onClick={() => gallery('🐦')}><span aria-hidden="true">🐦 </span>PIGEON</button></div>
       <div className="jr-bar"><h3>Pass the bar</h3><p>{c.esq ? 'Your GitHub identity is linked. Counsel is recognized.' : 'Link GitHub to add “Esq.” to your juror badge.'}</p>{!c.esq && <button className="jr-button jr-link" disabled={disabled} onClick={() => gallery('link')}>LINK GITHUB ↗</button>}</div>
