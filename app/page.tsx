@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { useCourt } from '@/lib/useCourt';
 import { getClient } from '@/lib/client';
-import { JudgeSeal, Skyline } from '@/components/juror-art';
+import { JudgeSeal } from '@/components/juror-art';
 import { CaseCard } from '@/components/juror-ballot';
 import { Filing } from '@/components/juror-filing';
 import './juror.css';
@@ -35,7 +35,7 @@ export default function Page() {
     <header className="jr-header">
       <div className="jr-mast"><span className="jr-signal"/>NEW YORK CITY<span className="jr-edition">JUROR EDITION</span></div>
       <div className="jr-hero"><JudgeSeal/><div><h1>COO-PREME<br/>COURT</h1><div className="jr-caption">Office of the Pigeon Judge</div></div></div>
-      <Skyline/>
+
     </header>
     <div className="jr-id"><span aria-hidden="true">🪪</span><span>{c.userId && c.alias ? `${c.alias}${c.esq ? ', Esq.' : ''}` : 'Juror pass pending'}</span></div>
     <CaseCard court={c}/>
