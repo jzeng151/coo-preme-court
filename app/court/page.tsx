@@ -6,7 +6,7 @@ import { Courtroom } from '@/components/stage/Courtroom';
 import { Sprite } from '@/components/stage/Sprite';
 import { ClerkLog, Evidence, JuryCode, Records, Tally, TypeLine } from '@/components/stage/Readout';
 import { Reactions, useThrows } from '@/components/stage/Reactions';
-import { secondsLeft, selectCase, verdictSounds } from '@/components/stage/model.mjs';
+import { judgePose, secondsLeft, selectCase, verdictSounds } from '@/components/stage/model.mjs';
 import { StageSound } from '@/components/stage/sound';
 import './stage.css';
 
@@ -66,7 +66,7 @@ export default function CourtPage() {
       <div className="stage-presence"><Sprite kind="pigeon"/><span><b>{court.ready && !court.error ? court.jurors : '—'}</b> JURORS IN SESSION</span></div></header>
     <div className="stage-grid"><article className="stage-board" aria-label="Current case">
       <div className="stage-slug"><span>COURTROOM • NY</span><strong>{court.error ? 'FEED OFFLINE' : !court.ready ? 'CONNECTING' : ruled ? 'VERDICT' : trial ? 'ON TRIAL' : take ? 'DELIBERATING' : 'IN RECESS'}</strong></div>
-      <div className={started && ruled?'stage-shake':''} key={`${take?.id}:${ruled}`}><Courtroom ruling={started ? verdict : null} clock={clock}>
+      <div className={started && ruled?'stage-shake':''} key={`${take?.id}:${ruled}`}><Courtroom pose={started && court.ready && !court.error ? judgePose(take) : null} ruling={started ? verdict : null} clock={clock}>
         {started && verdict && <div className={`stage-stamp ${verdict==='ACQUITTED'?'acquitted':''}`}>{verdict}</div>}
         <Reactions flights={throws.flights} done={throws.done} splat={()=>mixer.current?.play('splat')}/>
       </Courtroom></div>
