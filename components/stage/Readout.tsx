@@ -47,10 +47,10 @@ export function Tally({guilty,acquitted,known}: {guilty:number;acquitted:number;
 
 export function Records({docket,offenders}: Pick<CourtState,'docket'|'offenders'>) {
   return <aside className="stage-records" aria-label="Court records">
-    <section><div className="stage-rubric"><span>COURT RECORDS</span><span>01 / 02</span></div><h2>The docket</h2>
+    <section><div className="stage-rubric">COURT RECORDS</div><h2>The docket</h2>
       {docket.length ? <ol>{docket.slice(0,5).map(t=><li className="stage-docket-row" key={t.id} title={t.body}><b>#{t.id}</b><span>{t.body}</span><em>{t.verdict}</em></li>)}</ol> : <p>Awaiting the first ruling.</p>}
     </section>
-    <section><div className="stage-rubric"><span>JURY REGISTER</span><span>02 / 02</span></div><h2>Repeat offenders</h2>
+    <section><div className="stage-rubric">JURY REGISTER</div><h2>Repeat offenders</h2>
       {offenders.length ? <ol>{offenders.slice(0,5).map(o=><li key={o.alias}><span>{o.alias}</span> <b title={`${o.convictions} convictions in ${o.cases} cases`}>{o.convictions}/{o.cases}</b></li>)}</ol> : <p>No convictions on record.</p>}
       {!!offenders.length && <small>Convictions / cases</small>}
     </section>

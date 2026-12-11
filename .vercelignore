@@ -1,0 +1,4 @@
+asset-sources/
+public/audio/*.zip
+public/audio/*.wav
+supabase/.temp/

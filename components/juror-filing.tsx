@@ -44,7 +44,7 @@ export function Filing({ court: c }: { court: CourtState }) {
       setError(message(e));
     } finally { lock.current = false; setBusy(false); }
   }
-  return <section className="jr-card" aria-labelledby="jr-file-title"><h2 className="jr-tab" id="jr-file-title">02 / FILING DESK</h2>
+  return <section className="jr-card" aria-labelledby="jr-file-title"><h2 className="jr-tab" id="jr-file-title">FILING DESK</h2>
     <form className="jr-card-inner" onSubmit={fileTake}>
       <label className="jr-heading" htmlFor="jr-take">File a hot take</label>
       <p id="jr-rules">One take per minute. Make your case in 5–140 characters.</p>
