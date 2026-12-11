@@ -1,22 +1,27 @@
 # Replacement guide: projector assets
 
-`/court` works without audio hardware or any MP3. All bundled sounds are original synthesized placeholders. Replace the matching MP3s in `public/audio/`; no code changes or external audio service are needed. To rebuild the placeholders, run `python docs/assets-generate.py` with `ffmpeg` on PATH.
+`/court` loads MP3s from `public/audio/` after **ALL RISE**. A missing or undecodable file skips that sound without interrupting the trial. Replace a file under the same name to change a cue; no external audio service is needed.
 
-| Basename | Cue |
-| --- | --- |
-| `bgm` | Loop at 25% after **ALL RISE** |
-| `all-rise`, `flutter`, `order` | Open court, call a trial, host requests next case |
-| `gavel`, `coo` | Reveal ruling, begin sentence |
-| `gasp`, `cheer`, `boo` | Contempt/overrule, acquittal, conviction |
-| `splat` | Tomato hits the bench |
+| Cue | MP3 basename(s), in playback order | Source |
+| --- | --- | --- |
+| Call a trial | `flutter` | Supplied Firefly pigeon wings, take 2 |
+| Reveal ruling | `gavel` | Supplied wooden gavel strike, take 2 |
+| Begin sentence | `coo` | Supplied double pigeon coo, take 1 |
+| Contempt or overrule | `gasp`, `gasp-2`, `gasp-3` | Supplied courtroom gasps, takes 1, 2, 3 |
+| Acquittal | `cheer` | Supplied cheering and clapping, take 1 |
+| Conviction | `boo`, `boo-4` | Supplied boos and laughter, takes 1, 4 |
+| Open court / music loop at 25% | `all-rise` / `bgm` | Synthesized placeholders |
+| Host requests next case / tomato hits bench | `order` / `splat` | Synthesized placeholders |
+
+Gasps and boos cycle independently on each projector, starting with take 1. The supplied WAVs were encoded at their original duration with `ffmpeg -i input.wav -map_metadata -1 -ar 44100 -ac 2 -c:a libmp3lame -q:a 5 output.mp3`. Only the MP3s ship. To fill missing synthesized placeholders, run `python docs/assets-generate.py` with FFmpeg on PATH. It skips existing files and does not generate stand-ins for the supplied sounds.
 
 The final-five-second tick (880 Hz) and vote blip (660 Hz) are 40 ms square waves; no audio asset is required. Mute silences all projector audio. The phone page does not import the mixer.
 
-`components/stage/Sprite.tsx` holds pixel maps and palette keys for the judge, gavel, reactions and insignia. Edit the rows, keeping each row in a sprite the same width. `Courtroom.tsx` contains the separate background artwork. The QR is generated locally from the projector’s current origin, so use a URL phones can reach (not localhost) at the event.
+See [Judge art](judge-art.md) for the judge sprites and animation assets. `Courtroom.tsx` contains the separate background artwork. The QR is generated locally from the projector’s current origin, so use a URL phones can reach (not localhost) at the event.
 
 ## Local verification (no live court writes)
 
-Run `node --test components/stage/model.test.mjs` and `npm run typecheck`. For browser tests, build with `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:3143` and `NEXT_PUBLIC_SUPABASE_ANON_KEY=local-stage-test-only`, then `npm run start -- --hostname 127.0.0.1 --port 3142`. Do not deploy this test build. Run in another shell:
+Run `node --test components/stage/*.test.mjs` (Node 24) and `npm run typecheck`. For browser tests, build with `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:3143` and `NEXT_PUBLIC_SUPABASE_ANON_KEY=local-stage-test-only`, then `npm run start -- --hostname 127.0.0.1 --port 3142`. Do not deploy this test build. Run in another shell:
 
 ```sh
 uv run --no-project --with playwright --with pillow --with zxing-cpp python components/stage/browser_smoke.py
